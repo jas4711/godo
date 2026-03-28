@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/howeyc/gopass"
+	"golang.org/x/term"
 )
 
 // Prompt prompts user for input with default value.
@@ -19,7 +19,7 @@ func Prompt(prompt string) string {
 // PromptPassword prompts user for password input.
 func PromptPassword(prompt string) string {
 	fmt.Printf(prompt)
-	b, err := gopass.GetPasswd()
+	b, err := term.ReadPassword(int(os.Stdin.Fd()))
 	if err != nil {
 		fmt.Println(err.Error())
 		return ""
